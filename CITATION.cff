@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use jetwing in your research or benchmarks, please cite it using this metadata."
+title: "jetwing"
+abstract: "Tuned launch kits for vLLM and SGLang, per model and per GPU, with the benchmark to prove them."
+type: software
+authors:
+  - family-names: Chernenkov
+    given-names: Daniel
+    email: danielckv@gmail.com
+    affiliation: Iturintel
+repository-code: "https://github.com/Iturintel/jetwing"
+url: "https://iturintel.github.io/jetwing/"
+license: Apache-2.0
+keywords:
+  - vllm
+  - sglang
+  - llm-inference
+  - moe
+  - benchmarking
+  - gpu

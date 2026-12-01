@@ -1,0 +1,85 @@
+site_name: jetwing
+site_description: Tuned launch kits for vLLM and SGLang, per model and per GPU, with the benchmark to prove them.
+site_url: https://iturintel.github.io/jetwing/
+repo_name: Iturintel/jetwing
+repo_url: https://github.com/Iturintel/jetwing
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Iturintel
+
+strict: true
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            members_order: source
+
+hooks:
+  - docs/hooks.py
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Concepts:
+      - Wings: concepts/wings.md
+      - Rules: concepts/rules.md
+      - MoE Tuning: concepts/moe-tuning.md
+  - Guides:
+      - vLLM: guides/vllm.md
+      - SGLang: guides/sglang.md
+      - Agent Mode: guides/agent.md
+      - Writing a Rule: guides/writing-a-rule.md
+  - Reference:
+      - CLI: reference/cli.md
+      - wing.toml: reference/wing-toml.md
+      - Python API: reference/api.md
+  - Architecture Decisions:
+      - "ADR 0001: Rules as Data": adr/0001-rules-as-data.md
+      - "ADR 0002: Engines Run, Not Vendored": adr/0002-engines-run-not-vendored.md
+      - "ADR 0003: Deterministic Wings": adr/0003-deterministic-wings.md
+      - "ADR 0004: Agent Picks Only Measured Wings": adr/0004-agent-picks-only-measured-wings.md
+  - Community:
+      - Roadmap: community/roadmap.md

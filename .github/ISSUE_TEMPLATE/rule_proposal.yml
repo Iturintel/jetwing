@@ -1,0 +1,43 @@
+name: Rule proposal
+description: Propose a new tuning rule or update an existing rule in `src/jetwing/rules/*.toml`.
+title: "[rule]: "
+labels: ["rule"]
+body:
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Target engine
+      description: Which engine rules file does this rule apply to?
+      options:
+        - vllm
+        - sglang
+    validations:
+      required: true
+
+  - type: textarea
+    id: rule_toml
+    attributes:
+      label: Rule TOML block
+      description: Paste the proposed `[[rule]]` TOML entry matching `src/jetwing/rules/schema.json`.
+      placeholder: |
+        [[rule]]
+        id = "vllm.example-rule"
+        since = "0.1.0"
+        reason = "https://github.com/vllm-project/vllm/..."
+
+        [rule.when]
+        gpu_family = ["hopper"]
+
+        [rule.set.flags]
+        "--example-flag" = "true"
+      render: toml
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Provide an upstream source/PR/issue URL, a `REPORT.md` benchmark measurement (`docs/evidence/<rule-id>.md`), or explain why `UNMEASURED` is appropriate.
+    validations:
+      required: true

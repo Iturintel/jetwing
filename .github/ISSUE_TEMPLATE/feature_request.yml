@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a new capability, CLI option, or workflow improvement.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are you trying to solve, and why does current jetwing behavior fall short?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the CLI interface, wing file changes, or API behavior you want.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other designs or workarounds you considered, and why you prefer this proposal.
+    validations:
+      required: false

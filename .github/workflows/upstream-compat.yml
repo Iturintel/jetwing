@@ -1,0 +1,219 @@
+name: Upstream Compatibility
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  check-upstream:
+    name: Check vLLM and SGLang upstream facts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Run unit engine tests
+        id: engine-tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          uv run pytest tests/unit/test_engines.py 2>&1 | tee /tmp/engine-tests.log
+
+      - name: Download latest vLLM and SGLang wheels and verify upstream facts
+        id: upstream-facts
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/upstream-wheels
+          python -m pip download --no-deps --dest /tmp/upstream-wheels vllm || \
+            python -m pip download --no-deps --no-binary=:all: --dest /tmp/upstream-wheels vllm
+          python -m pip download --no-deps --dest /tmp/upstream-wheels sglang || \
+            python -m pip download --no-deps --no-binary=:all: --dest /tmp/upstream-wheels sglang
+
+          python - <<'PY' | tee /tmp/upstream-facts.log
+          import pathlib
+          import tarfile
+          import zipfile
+
+          wheels_dir = pathlib.Path("/tmp/upstream-wheels")
+
+          def read_archive_texts(prefix: str) -> tuple[str, dict[str, str]]:
+              archives = sorted(wheels_dir.glob(f"{prefix}*"))
+              if not archives:
+                  raise RuntimeError(f"No downloaded archive found for {prefix}")
+              archive = archives[-1]
+              texts: dict[str, str] = {}
+              if archive.suffix == ".whl":
+                  with zipfile.ZipFile(archive) as zf:
+                      for name in zf.namelist():
+                          if name.endswith(".py"):
+                              texts[name] = zf.read(name).decode("utf-8", errors="replace")
+              else:
+                  with tarfile.open(archive) as tf:
+                      for member in tf.getmembers():
+                          if member.isfile() and member.name.endswith(".py"):
+                              f = tf.extractfile(member)
+                              if f is not None:
+                                  texts[member.name] = f.read().decode("utf-8", errors="replace")
+              return archive.name, texts
+
+          def verify_markers(engine: str, texts: dict[str, str], checks: list[tuple[str, str, list[str]]]) -> list[str]:
+              failures: list[str] = []
+              for label, path_fragment, markers in checks:
+                  matching = [content for path, content in texts.items() if path_fragment in path]
+                  if not matching:
+                      failures.append(f"[{engine}] {label}: no file matching '{path_fragment}'")
+                      continue
+                  combined = "\n".join(matching)
+                  for marker in markers:
+                      if marker not in combined:
+                          failures.append(f"[{engine}] {label}: missing marker '{marker}' in '{path_fragment}'")
+              return failures
+
+          all_failures: list[str] = []
+
+          vllm_name, vllm_texts = read_archive_texts("vllm")
+          print(f"Inspecting {vllm_name} ({len(vllm_texts)} Python files)")
+          all_failures.extend(
+              verify_markers(
+                  "vllm",
+                  vllm_texts,
+                  [
+                      (
+                          "MoE config pattern & env",
+                          "fused_moe/fused_moe.py",
+                          [
+                              "VLLM_TUNED_CONFIG_FOLDER",
+                              "VLLM_BATCH_INVARIANT",
+                              "device_name=",
+                              "Using default MoE config",
+                          ],
+                      ),
+                      (
+                          "Plugin entry-point group",
+                          "vllm/plugins/__init__.py",
+                          ["vllm.general_plugins", "VLLM_PLUGINS"],
+                      ),
+                      (
+                          "Benchmark serve result keys",
+                          "vllm/benchmarks/serve.py",
+                          [
+                              "output_throughput",
+                              "request_throughput",
+                              "median_ttft_ms",
+                              "p99_ttft_ms",
+                              "median_itl_ms",
+                              "p99_itl_ms",
+                          ],
+                      ),
+                  ],
+              )
+          )
+
+          sglang_name, sglang_texts = read_archive_texts("sglang")
+          print(f"Inspecting {sglang_name} ({len(sglang_texts)} Python files)")
+          all_failures.extend(
+              verify_markers(
+                  "sglang",
+                  sglang_texts,
+                  [
+                      (
+                          "MoE config pattern & env",
+                          "fused_moe_triton_config.py",
+                          [
+                              "SGLANG_MOE_CONFIG_DIR",
+                              "device_name=",
+                          ],
+                      ),
+                      (
+                          "Deterministic inference env",
+                          "sglang/srt/environ.py",
+                          ["SGLANG_ENABLE_DETERMINISTIC_INFERENCE"],
+                      ),
+                      (
+                          "Benchmark serving result keys",
+                          "sglang/benchmark/serving.py",
+                          [
+                              "output_throughput",
+                              "request_throughput",
+                              "median_ttft_ms",
+                              "p99_ttft_ms",
+                              "median_itl_ms",
+                              "p99_itl_ms",
+                          ],
+                      ),
+                  ],
+              )
+          )
+
+          if all_failures:
+              print("Upstream compatibility failures detected:")
+              for item in all_failures:
+                  print(f"  - {item}")
+              raise SystemExit(1)
+
+          print("All verified vLLM and SGLang upstream facts match.")
+          PY
+
+      - name: Open engine-support issue on failure
+        if: steps.engine-tests.outcome == 'failure' || steps.upstream-facts.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="[engine-support]: Upstream compatibility check failed"
+          EXISTING="$(gh issue list --label engine-support --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')"
+          BODY="$(cat <<EOF
+          Automated weekly upstream compatibility check detected a failure.
+
+          - Workflow run: ${RUN_URL}
+          - \`pytest tests/unit/test_engines.py\`: ${{ steps.engine-tests.outcome }}
+          - Upstream wheel fact inspection: ${{ steps.upstream-facts.outcome }}
+
+          ### Upstream inspection output
+
+          \`\`\`text
+          $(tail -n 60 /tmp/upstream-facts.log 2>/dev/null || echo "No upstream inspection log captured.")
+          \`\`\`
+
+          ### Engine test output
+
+          \`\`\`text
+          $(tail -n 60 /tmp/engine-tests.log 2>/dev/null || echo "No engine test log captured.")
+          \`\`\`
+          EOF
+          )"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --label engine-support --title "$TITLE" --body "$BODY"
+          fi
+          exit 1

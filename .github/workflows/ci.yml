@@ -1,0 +1,150 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --locked --all-extras --all-groups
+
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      - name: Check formatting with ruff
+        run: uv run ruff format --check .
+
+      - name: Type-check with mypy
+        run: uv run mypy src tests
+
+      - name: Run unit tests with 90% coverage gate
+        run: uv run pytest --cov=jetwing --cov-report=term-missing --cov-fail-under=90
+
+  static-checks:
+    name: Static & schema checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Reject stubs and placeholders in src/
+        run: |
+          if grep -rnE 'TODO|FIXME|XXX|NotImplementedError' src/; then
+            echo "Found forbidden stub or placeholder markers in src/." >&2
+            exit 1
+          fi
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dev dependencies
+        run: uv sync --locked --group dev
+
+      - name: Validate rule TOML files against schema.json
+        run: |
+          uv run python - <<'PY'
+          import json
+          import pathlib
+          import tomllib
+          import jsonschema
+
+          rules_dir = pathlib.Path("src/jetwing/rules")
+          schema = json.loads((rules_dir / "schema.json").read_text(encoding="utf-8"))
+          toml_files = sorted(rules_dir.glob("*.toml"))
+          if not toml_files:
+              raise SystemExit("No rule TOML files found in src/jetwing/rules/")
+          for toml_path in toml_files:
+              data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
+              jsonschema.validate(instance=data, schema=schema)
+              print(f"OK: {toml_path}")
+          PY
+
+      - name: Check spelling with codespell
+        uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a # v2.4.3
+        with:
+          skip: uv.lock,.git,tests/fixtures
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  wheel-smoke:
+    name: Wheel build & offline smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Install wheel in clean venv and run offline CLI smoke test
+        run: |
+          uv venv /tmp/jetwing-smoke-venv
+          uv pip install --python /tmp/jetwing-smoke-venv/bin/python dist/jetwing-*.whl
+          rm -rf /tmp/w
+          HF_HUB_OFFLINE=1 /tmp/jetwing-smoke-venv/bin/jetwing gen \
+            tests/fixtures/configs/qwen3_30b_a3b.json \
+            --engine vllm \
+            --gpu h100 \
+            --out /tmp/w
+          test -f /tmp/w/wing.toml
+          test -x /tmp/w/launch.sh
+          test -f /tmp/w/env.sh
+          test -x /tmp/w/bench.sh
+          test -f /tmp/w/plugin/pyproject.toml
+          sh -n /tmp/w/launch.sh
+          sh -n /tmp/w/env.sh
+          sh -n /tmp/w/bench.sh

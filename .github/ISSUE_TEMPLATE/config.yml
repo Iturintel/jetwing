@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & GitHub Discussions
+    url: https://github.com/Iturintel/jetwing/discussions
+    about: Ask usage questions, share wings, or discuss ideas with the community.
+  - name: Security Vulnerability Report (SECURITY.md)
+    url: https://github.com/Iturintel/jetwing/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue. See SECURITY.md for our disclosure policy.

@@ -1,0 +1,60 @@
+name: Bug report
+description: Report unexpected behavior, crashes, or wrong generated wing output.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include `jetwing doctor` output and exact reproduction steps so we can reproduce the failure deterministically.
+
+  - type: textarea
+    id: doctor_output
+    attributes:
+      label: "`jetwing doctor` output"
+      description: Paste the full output of `jetwing doctor` (or `jetwing doctor <wing-dir>`).
+      placeholder: |
+        GPU: NVIDIA H100 80GB HBM3 (x1, sm_90, hopper)
+        vLLM: 0.34.0
+        ...
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: engine_version
+    attributes:
+      label: Engine and version
+      description: Target inference engine and exact installed version.
+      placeholder: "vLLM 0.34.0 or SGLang 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: GPU model, VRAM, and count (or `--gpu` flag passed).
+      placeholder: "1x NVIDIA H100 80GB HBM3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Exact commands run, model ID or config path, and observed output.
+      placeholder: |
+        1. Run `jetwing gen ...`
+        2. Run `...`
+        3. Observe error:
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+      description: State what you expected to happen and what happened instead.
+    validations:
+      required: true

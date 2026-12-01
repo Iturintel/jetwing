@@ -1,0 +1,38 @@
+name: Engine support / upstream drift
+description: Report a new engine version or an upstream change in vLLM or SGLang that breaks a jetwing fact.
+title: "[engine-support]: "
+labels: ["engine-support"]
+body:
+  - type: input
+    id: engine_version
+    attributes:
+      label: Engine name and version
+      description: Exact engine name and release tag or PyPI version.
+      placeholder: "vLLM v0.35.0 or SGLang v1.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: failing_fact
+    attributes:
+      label: Failing upstream fact
+      description: Which jetwing fact changed (MoE config filename pattern, device-name normalization, env var, CLI flag, plugin entry-point group, tuner script path, or benchmark result keys)?
+    validations:
+      required: true
+
+  - type: input
+    id: upstream_ref
+    attributes:
+      label: Upstream file path and commit or tag
+      description: Exact upstream file path and release tag or commit SHA showing the change.
+      placeholder: "vllm/model_executor/layers/fused_moe/fused_moe.py @ v0.35.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Relevant test output, stack trace, or link to upstream PR/release notes.
+    validations:
+      required: false

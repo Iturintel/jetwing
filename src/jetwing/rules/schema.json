@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Iturintel/jetwing/blob/main/src/jetwing/rules/schema.json",
+  "title": "Jetwing Engine Rules Schema",
+  "type": "object",
+  "required": ["rule"],
+  "additionalProperties": false,
+  "properties": {
+    "rule": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "when", "set", "reason", "since"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model_kind": {
+                "type": "string",
+                "enum": ["dense", "moe"]
+              },
+              "attention_kind": {
+                "type": "string",
+                "enum": ["mha", "gqa", "mla"]
+              },
+              "quantization": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                ]
+              },
+              "gpu_family": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": ["ampere", "ada", "hopper", "blackwell"]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": ["ampere", "ada", "hopper", "blackwell"]
+                    }
+                  }
+                ]
+              },
+              "gpu_count_min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gpu_count_max": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gpu_memory_gib_min": {
+                "type": "number",
+                "minimum": 1
+              },
+              "engine_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "workload": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": ["chat", "long", "batch"]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": ["chat", "long", "batch"]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "set": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "flags": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^--[a-z0-9][a-z0-9-]*$"
+                },
+                "additionalProperties": {
+                  "type": ["string", "integer", "number", "boolean"]
+                }
+              },
+              "env": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "since": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+# Built-in vLLM tuning rules.
+# Every flag and env var is verified against vllm v0.34.0 allowlists in
+# src/jetwing/engines/vllm.py. First matching rule wins per key.
+
+[[rule]]
+id = "vllm-long-hopper-fp8-kv"
+since = "0.1.0"
+reason = "FP8 KV cache halves KV memory footprint for long contexts on Hopper and Blackwell GPUs (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/config/cache.py; UNMEASURED)."
+[rule.when]
+gpu_family = ["hopper", "blackwell"]
+workload = "long"
+[rule.set.flags]
+"--kv-cache-dtype" = "fp8"
+
+[[rule]]
+id = "vllm-chat-prefix-and-chunked"
+since = "0.1.0"
+reason = "Enable prefix caching and chunked prefill to reuse shared chat prompts and reduce decode stalls (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+workload = "chat"
+[rule.set.flags]
+"--enable-chunked-prefill" = true
+"--enable-prefix-caching" = true
+
+[[rule]]
+id = "vllm-long-chunked-prefill"
+since = "0.1.0"
+reason = "Enable prefix caching, chunked prefill, and a 16384-token prefill budget for long-context workloads (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+workload = "long"
+[rule.set.flags]
+"--enable-chunked-prefill" = true
+"--enable-prefix-caching" = true
+"--max-num-batched-tokens" = 16384
+
+[[rule]]
+id = "vllm-batch-throughput"
+since = "0.1.0"
+reason = "Raise batched token and sequence limits for offline batch throughput (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+workload = "batch"
+[rule.set.flags]
+"--enable-chunked-prefill" = true
+"--max-num-batched-tokens" = 32768
+"--max-num-seqs" = 512
+
+[[rule]]
+id = "vllm-moe-multi-gpu-ep"
+since = "0.1.0"
+reason = "Enable expert parallelism on multi-GPU MoE deployments to shard expert weights across devices (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+model_kind = "moe"
+gpu_count_min = 2
+[rule.set.flags]
+"--enable-expert-parallel" = true
+
+[[rule]]
+id = "vllm-moe-fp8-hopper-deepgemm"
+since = "0.1.0"
+reason = "Enable DeepGEMM kernels for FP8 MoE models on Hopper and Blackwell GPUs (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/envs.py; UNMEASURED)."
+[rule.when]
+model_kind = "moe"
+quantization = "fp8"
+gpu_family = ["hopper", "blackwell"]
+[rule.set.env]
+VLLM_MOE_USE_DEEP_GEMM = "1"
+VLLM_USE_DEEP_GEMM = "1"
+
+[[rule]]
+id = "vllm-hopper-blackwell-headroom"
+since = "0.1.0"
+reason = "Use 0.92 GPU memory utilization and async scheduling on Hopper and Blackwell GPUs (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+gpu_family = ["hopper", "blackwell"]
+[rule.set.flags]
+"--async-scheduling" = true
+"--gpu-memory-utilization" = 0.92
+
+[[rule]]
+id = "vllm-ampere-ada-headroom"
+since = "0.1.0"
+reason = "Use conservative 0.90 GPU memory utilization on Ampere and Ada GPUs (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+gpu_family = ["ampere", "ada"]
+[rule.set.flags]
+"--gpu-memory-utilization" = 0.90
+
+[[rule]]
+id = "vllm-chat-large-vram-budget"
+since = "0.1.0"
+reason = "Set 8192 batched tokens and 256 concurrent sequences for chat workloads on GPUs with at least 70 GiB VRAM (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+[rule.when]
+workload = "chat"
+gpu_memory_gib_min = 70
+[rule.set.flags]
+"--max-num-batched-tokens" = 8192
+"--max-num-seqs" = 256
+
+[[rule]]
+id = "vllm-v1-multiprocessing"
+since = "0.1.0"
+reason = "Keep vLLM V1 engine core isolated in its own process on verified 0.x releases (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/envs.py; UNMEASURED)."
+[rule.when]
+engine_version = ">=0.10.0,<1.0.0"
+[rule.set.env]
+VLLM_ENABLE_V1_MULTIPROCESSING = "1"

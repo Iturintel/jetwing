@@ -1,0 +1,88 @@
+# Built-in SGLang tuning rules.
+# Every flag and env var is verified against sglang v1.0.0 allowlists in
+# src/jetwing/engines/sglang.py. First matching rule wins per key.
+
+[[rule]]
+id = "sglang-mla-fp8-hopper-deepgemm"
+since = "0.1.0"
+reason = "Use FlashInfer attention, FP8 KV cache, and JIT DeepGEMM for FP8 MLA MoE models on Hopper and Blackwell GPUs (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/environ.py; UNMEASURED)."
+[rule.when]
+model_kind = "moe"
+attention_kind = "mla"
+quantization = "fp8"
+gpu_family = ["hopper", "blackwell"]
+[rule.set.flags]
+"--attention-backend" = "flashinfer"
+"--kv-cache-dtype" = "fp8_e5m2"
+[rule.set.env]
+SGLANG_ENABLE_JIT_DEEPGEMM = "1"
+
+[[rule]]
+id = "sglang-moe-multi-gpu-dp-attn"
+since = "0.1.0"
+reason = "Enable data-parallel attention on multi-GPU MoE deployments to avoid duplicating KV cache across ranks (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/parallel.py; UNMEASURED)."
+[rule.when]
+model_kind = "moe"
+gpu_count_min = 2
+[rule.set.flags]
+"--enable-dp-attention" = true
+
+[[rule]]
+id = "sglang-chat-lpm-chunked"
+since = "0.1.0"
+reason = "Use longest-prefix-match scheduling and an 8192-token chunked prefill budget for chat workloads (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/schedule.py; UNMEASURED)."
+[rule.when]
+workload = "chat"
+[rule.set.flags]
+"--chunked-prefill-size" = 8192
+"--schedule-policy" = "lpm"
+
+[[rule]]
+id = "sglang-long-mixed-chunk"
+since = "0.1.0"
+reason = "Enable mixed-chunk prefill with a 16384-token budget and LPM scheduling for long-context workloads (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/schedule.py; UNMEASURED)."
+[rule.when]
+workload = "long"
+[rule.set.flags]
+"--chunked-prefill-size" = 16384
+"--enable-mixed-chunk" = true
+"--schedule-policy" = "lpm"
+
+[[rule]]
+id = "sglang-batch-throughput"
+since = "0.1.0"
+reason = "Maximize concurrent batch scheduling for offline batch throughput (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/schedule.py; UNMEASURED)."
+[rule.when]
+workload = "batch"
+[rule.set.flags]
+"--chunked-prefill-size" = 16384
+"--max-running-requests" = 512
+"--schedule-conservativeness" = 0.5
+
+[[rule]]
+id = "sglang-hopper-blackwell-mem"
+since = "0.1.0"
+reason = "Allocate 0.90 static memory fraction for KV cache on Hopper and Blackwell GPUs (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/memory.py; UNMEASURED)."
+[rule.when]
+gpu_family = ["hopper", "blackwell"]
+[rule.set.flags]
+"--mem-fraction-static" = 0.90
+
+[[rule]]
+id = "sglang-ampere-ada-mem"
+since = "0.1.0"
+reason = "Allocate conservative 0.88 static memory fraction for KV cache on Ampere and Ada GPUs (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/memory.py; UNMEASURED)."
+[rule.when]
+gpu_family = ["ampere", "ada"]
+[rule.set.flags]
+"--mem-fraction-static" = 0.88
+
+[[rule]]
+id = "sglang-chat-large-vram-requests"
+since = "0.1.0"
+reason = "Allow up to 256 concurrent running requests for chat workloads on GPUs with at least 70 GiB VRAM (https://github.com/sgl-project/sglang/blob/v1.0.0/sglang/srt/arg_groups/fields/schedule.py; UNMEASURED)."
+[rule.when]
+workload = "chat"
+gpu_memory_gib_min = 70
+[rule.set.flags]
+"--max-running-requests" = 256

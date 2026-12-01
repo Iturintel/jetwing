@@ -1,0 +1,406 @@
+# source: sglang v1.0.0 sglang/srt/layers/moe/moe_runner/triton_utils/configs/
+triton_3_1_0/E=1,N=14336,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=14336,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=1,N=1792,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=1792,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=1,N=3072,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=3072,device_name=NVIDIA_H100_80GB_HBM3,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=3072,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=1,N=3584,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=3584,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=1,N=7168,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=1,N=7168,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=144,N=512,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=16,N=1024,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=16,N=1024,device_name=NVIDIA_H200.json
+triton_3_1_0/E=16,N=1344,device_name=NVIDIA_A100-SXM4-40GB.json
+triton_3_1_0/E=16,N=1344,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=1344,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=16,N=14336,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=14336,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=1792,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=1792,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=2048,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=16,N=2688,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=2688,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=16,N=3072,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=3072,device_name=NVIDIA_H100_80GB_HBM3,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=3200,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=16,N=3584,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=3584,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=6400,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=16,N=7168,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=7168,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=16,N=7168,device_name=NVIDIA_H100_80GB_HBM3,dtype=int8_w8a16.json
+triton_3_1_0/E=16,N=800,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=160,N=192,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_1_0/E=20,N=2048,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=24,N=1024,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_A100-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_H20,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=128,device_name=NVIDIA_L20Y,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=AMD_Instinct_MI300X,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=AMD_Instinct_MI325X,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=AMD_Radeon_Graphics,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=NVIDIA_H20,dtype=int8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=256,N=64,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_1_0/E=256,N=64,device_name=NVIDIA_L20,dtype=int8_w8a8.json
+triton_3_1_0/E=256,N=64,device_name=NVIDIA_L40S,dtype=int8_w8a8.json
+triton_3_1_0/E=64,N=1024,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=1280,device_name=NVIDIA_H200.json
+triton_3_1_0/E=64,N=2560,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=2560,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=2560,device_name=NVIDIA_H200.json
+triton_3_1_0/E=64,N=320,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=320,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=64,N=320,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=320,device_name=NVIDIA_H200.json
+triton_3_1_0/E=64,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_GeForce_RTX_4090,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=64,N=640,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=14336,device_name=AMD_Instinct_MI300X.json
+triton_3_1_0/E=8,N=14336,device_name=AMD_Instinct_MI325X.json
+triton_3_1_0/E=8,N=14336,device_name=AMD_Radeon_Graphics.json
+triton_3_1_0/E=8,N=14336,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=14336,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=14336,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=1792,device_name=AMD_Instinct_MI300X.json
+triton_3_1_0/E=8,N=1792,device_name=AMD_Instinct_MI325X.json
+triton_3_1_0/E=8,N=1792,device_name=AMD_Radeon_Graphics.json
+triton_3_1_0/E=8,N=1792,device_name=NVIDIA_A100-SXM4-40GB.json
+triton_3_1_0/E=8,N=1792,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=8,N=1792,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=8,N=1792,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=1792,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=2048,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=8,N=2048,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=2048,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=8,N=2048,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=2048,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=3584,device_name=AMD_Instinct_MI300X.json
+triton_3_1_0/E=8,N=3584,device_name=AMD_Instinct_MI325X.json
+triton_3_1_0/E=8,N=3584,device_name=AMD_Radeon_Graphics.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_A100-SXM4-40GB.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_GeForce_RTX_4090,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=3584,device_name=NVIDIA_L40S.json
+triton_3_1_0/E=8,N=4096,device_name=AMD_Instinct_MI300X,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=4096,device_name=AMD_Instinct_MI325X,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=4096,device_name=AMD_Radeon_Graphics,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=4096,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=8,N=4096,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=4096,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=8,N=4096,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=4096,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=7168,device_name=AMD_Instinct_MI300X.json
+triton_3_1_0/E=8,N=7168,device_name=AMD_Instinct_MI325X.json
+triton_3_1_0/E=8,N=7168,device_name=AMD_Radeon_Graphics.json
+triton_3_1_0/E=8,N=7168,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_1_0/E=8,N=7168,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=7168,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_1_0/E=8,N=7168,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=7168,device_name=NVIDIA_H200.json
+triton_3_1_0/E=8,N=8192,device_name=AMD_Instinct_MI300X,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=8192,device_name=AMD_Instinct_MI325X,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=8192,device_name=AMD_Radeon_Graphics,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=8192,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_1_0/E=8,N=8192,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_2_0/E=128,N=192,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_2_0/E=128,N=192,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_2_0/E=128,N=192,device_name=NVIDIA_H20.json
+triton_3_2_0/E=128,N=192,device_name=NVIDIA_H200.json
+triton_3_2_0/E=128,N=384,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_2_0/E=128,N=384,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=128,N=384,device_name=NVIDIA_H20.json
+triton_3_2_0/E=128,N=384,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=128,N=384,device_name=NVIDIA_H200.json
+triton_3_2_0/E=128,N=512,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_H20.json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=128,N=768,device_name=NVIDIA_H200.json
+triton_3_2_0/E=128,N=96,device_name=NVIDIA_H20.json
+triton_3_2_0/E=129,N=352,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_2_0/E=160,N=320,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_2_0/E=161,N=192,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_2_0/E=257,N=128,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=257,N=128,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=257,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=264,N=128,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_2_0/E=264,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=264,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=264,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=272,N=128,device_name=NVIDIA_A800-SXM4-80GB,dtype=int8_w8a8.json
+triton_3_2_0/E=272,N=128,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=272,N=128,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_2_0/E=272,N=64,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_2_0/E=288,N=64,device_name=NVIDIA_A800-SXM4-80GB.json
+triton_3_2_0/E=8,N=7168,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_3_0/E=16,N=1024,device_name=NVIDIA_B200.json
+triton_3_3_1/E=128,N=352,device_name=NVIDIA_RTX_6000_Ada_Generation,dtype=fp8_w8a8.json
+triton_3_3_1/E=128,N=384,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=128,N=384,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=128,N=768,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=128,N=768,device_name=NVIDIA_H20.json
+triton_3_3_1/E=160,N=192,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_3_1/E=160,N=320,device_name=NVIDIA_H20-3e.json
+triton_3_3_1/E=160,N=384,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_3_1/E=160,N=640,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=128,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=384,N=128,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=384,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=384,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=385,N=128,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=385,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_3_1/E=8,N=7168,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_4_0/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_4_0/E=128,N=1856,device_name=NVIDIA_L40S.json
+triton_3_4_0/E=128,N=192,device_name=NVIDIA_H200,dtype=fp8_w8a8.json
+triton_3_4_0/E=128,N=352,device_name=NVIDIA_RTX_5880_Ada_Generation,dtype=fp8_w8a8.json
+triton_3_4_0/E=128,N=384,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=128,N=928,device_name=NVIDIA_L40S.json
+triton_3_4_0/E=129,N=352,device_name=NVIDIA_B200,dtype=fp8_w8a8.json
+triton_3_4_0/E=129,N=352,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Max-Q_Workstation_Edition,dtype=fp8_w8a8.json
+triton_3_4_0/E=129,N=704,device_name=NVIDIA_B200,dtype=fp8_w8a8.json
+triton_3_4_0/E=160,N=384,device_name=NVIDIA_B200,dtype=fp8_w8a8.json
+triton_3_4_0/E=161,N=192,device_name=NVIDIA_H200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_4_0/E=161,N=384,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Max-Q_Workstation_Edition,dtype=fp8_w8a8.json
+triton_3_4_0/E=256,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=256,N=256,device_name=NVIDIA_B200.json
+triton_3_4_0/E=256,N=256,device_name=NVIDIA_H800,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=256,N=512,device_name=NVIDIA_B200.json
+triton_3_4_0/E=256,N=512,device_name=NVIDIA_H20.json
+triton_3_4_0/E=257,N=128,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_4_0/E=257,N=64,device_name=NVIDIA_A100-SXM4-80GB.json
+triton_3_4_0/E=384,N=128,device_name=,dtype=int4_w4a16.json
+triton_3_4_0/E=384,N=128,device_name=,dtype=int4_w4a16_down.json
+triton_3_4_0/E=384,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=512,N=128,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_4_0/E=512,N=128,device_name=NVIDIA_H20-3e.json
+triton_3_4_0/E=512,N=128,device_name=NVIDIA_H200.json
+triton_3_4_0/E=512,N=128,device_name=NVIDIA_H800,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_4_0/E=512,N=256,device_name=NVIDIA_B200.json
+triton_3_4_0/E=512,N=256,device_name=NVIDIA_H20-3e.json
+triton_3_4_0/E=512,N=256,device_name=NVIDIA_H200.json
+triton_3_4_0/E=512,N=64,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_4_0/E=512,N=64,device_name=NVIDIA_H200.json
+triton_3_5_1/E=128,N=1024,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8.json
+triton_3_5_1/E=128,N=1024,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8_down.json
+triton_3_5_1/E=128,N=1344,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=1344,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=1856,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=232,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=232,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=2688,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=2688,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=352,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=352,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=464,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=464,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=704,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=704,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=128,N=928,device_name=NVIDIA_B200.json
+triton_3_5_1/E=128,N=928,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=16,N=1856,device_name=NVIDIA_B200.json
+triton_3_5_1/E=16,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=16,N=2048,device_name=NVIDIA_B200.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_B200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_H20,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_H200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_H200.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Max-Q_Workstation_Edition,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=192,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Max-Q_Workstation_Edition.json
+triton_3_5_1/E=161,N=384,device_name=NVIDIA_B200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=161,N=384,device_name=NVIDIA_H200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_B200,dtype=fp8_w8a8.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20,dtype=fp8_w8a8.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20,dtype=fp8_w8a8_down.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8_down.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20-3e.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20-3e_down.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20.json
+triton_3_5_1/E=192,N=192,device_name=NVIDIA_H20_down.json
+triton_3_5_1/E=20,N=1536,device_name=NVIDIA_H200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=20,N=1536,device_name=NVIDIA_H200.json
+triton_3_5_1/E=256,N=1344,device_name=NVIDIA_B200.json
+triton_3_5_1/E=256,N=1344,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=256,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=256,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=256,N=2688,device_name=NVIDIA_B200.json
+triton_3_5_1/E=256,N=2688,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=256,N=384,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=384,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20-3e.json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20-3e_down.json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20.json
+triton_3_5_1/E=256,N=512,device_name=NVIDIA_H20_down.json
+triton_3_5_1/E=256,N=672,device_name=NVIDIA_B200.json
+triton_3_5_1/E=256,N=672,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=257,N=512,device_name=NVIDIA_B200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=257,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=32,N=1792,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=1792,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=32,N=1856,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=32,N=224,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=224,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=32,N=448,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=448,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=32,N=896,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=896,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=32,N=928,device_name=NVIDIA_B200.json
+triton_3_5_1/E=32,N=928,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=384,N=384,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=384,N=384,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=384,N=384,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=384,N=384,device_name=NVIDIA_H20-3e,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_5_1/E=40,N=1536,device_name=NVIDIA_H200,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_5_1/E=512,N=128,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=128,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200.json
+triton_3_5_1/E=512,N=1344,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=1344,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=512,N=256,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=256,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=512,N=256,device_name=NVIDIA_H200.json
+triton_3_5_1/E=512,N=2688,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=2688,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=512,N=336,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=336,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=512,N=672,device_name=NVIDIA_B200.json
+triton_3_5_1/E=512,N=672,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=1536,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=1536,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=1856,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=192,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=192,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=2688,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=2688,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=384,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=384,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=464,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=464,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=768,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=768,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=64,N=928,device_name=NVIDIA_B200.json
+triton_3_5_1/E=64,N=928,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=65,N=1536,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_5_1/E=65,N=1536,device_name=NVIDIA_H100_80GB_HBM3_down.json
+triton_3_5_1/E=80,N=640,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_5_1/E=80,N=640,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_6_0/E=128,N=384,device_name=AMD_Instinct_MI300X,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_6_0/E=128,N=704,device_name=NVIDIA_H200.json
+triton_3_6_0/E=128,N=704,device_name=NVIDIA_H200_down.json
+triton_3_6_0/E=128,N=768,device_name=NVIDIA_GB10,dtype=fp8_w8a8.json
+triton_3_6_0/E=128,N=768,device_name=NVIDIA_H200.json
+triton_3_6_0/E=129,N=384,device_name=NVIDIA_H200.json
+triton_3_6_0/E=16,N=1408,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200.json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_H200_down.json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition.json
+triton_3_6_0/E=256,N=512,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition_down.json
+triton_3_6_0/E=32,N=1792,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=32,N=224,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=32,N=448,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=32,N=768,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_6_0/E=32,N=896,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_6_0/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_6_0/E=513,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_6_0/E=513,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_6_0/E=64,N=1536,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=64,N=192,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=64,N=384,device_name=AMD_Instinct_MI325X.json
+triton_3_6_0/E=64,N=768,device_name=AMD_Instinct_MI325X.json
+triton_3_7_1/E=128,N=704,device_name=NVIDIA_B300_SXM6_AC.json
+triton_3_7_1/E=128,N=704,device_name=NVIDIA_B300_SXM6_AC_down.json
+triton_3_7_1/E=128,N=768,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_7_1/E=128,N=768,device_name=NVIDIA_H100_80GB_HBM3_down.json
+triton_3_7_1/E=16,N=4096,device_name=NVIDIA_H200.json
+triton_3_7_1/E=16,N=4096,device_name=NVIDIA_H200_down.json
+triton_3_7_1/E=161,N=192,device_name=NVIDIA_GB300,dtype=fp8_w8a8,per_channel_quant=True.json
+triton_3_7_1/E=256,N=512,device_name=NVIDIA_H200.json
+triton_3_7_1/E=256,N=512,device_name=NVIDIA_H200_down.json
+triton_3_7_1/E=256,N=640,device_name=NVIDIA_GB300.json
+triton_3_7_1/E=256,N=640,device_name=NVIDIA_GB300_down.json
+triton_3_7_1/E=256,N=640,device_name=NVIDIA_H200_NVL,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_7_1/E=32,N=1792,device_name=NVIDIA_B300_SXM6_AC.json
+triton_3_7_1/E=32,N=1792,device_name=NVIDIA_B300_SXM6_AC_down.json
+triton_3_7_1/E=32,N=4096,device_name=NVIDIA_H200.json
+triton_3_7_1/E=32,N=4096,device_name=NVIDIA_H200_down.json
+triton_3_7_1/E=36,N=2048,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_7_1/E=512,N=160,device_name=NVIDIA_H200.json
+triton_3_7_1/E=512,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_7_1/E=512,N=320,device_name=NVIDIA_H200.json
+triton_3_7_1/E=512,N=80,device_name=NVIDIA_H200.json
+triton_3_7_1/E=72,N=2048,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=128,N=1280,device_name=NVIDIA_H100_80GB_HBM3.json
+triton_3_8_0/E=128,N=192,device_name=NVIDIA_L4.json
+triton_3_8_0/E=128,N=384,device_name=NVIDIA_L4,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=128,N=704,device_name=AMD_Instinct_MI355X.json
+triton_3_8_0/E=128,N=768,device_name=NVIDIA_B300_SXM6_AC.json
+triton_3_8_0/E=128,N=768,device_name=NVIDIA_B300_SXM6_AC_down.json
+triton_3_8_0/E=128,N=768,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=288,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=288,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_8_0/E=288,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=288,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_8_0/E=289,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=289,N=256,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_8_0/E=289,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=289,N=512,device_name=NVIDIA_H20,dtype=fp8_w8a8,block_shape=[128, 128]_down.json
+triton_3_8_0/E=64,N=896,device_name=Intel(R)_Arc(TM)_Pro_B60_Graphics.json
+triton_3_8_0/E=64,N=896,device_name=Intel(R)_Arc(TM)_Pro_B60_Graphics_down.json
+triton_3_8_0/E=72,N=2048,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json
+triton_3_8_0/E=72,N=2048,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json

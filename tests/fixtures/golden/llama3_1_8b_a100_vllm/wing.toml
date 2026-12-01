@@ -1,0 +1,67 @@
+schema_version = 1
+
+[inputs]
+engine = "vllm"
+gpu_input = "a100"
+model = "meta-llama/meta-Llama-3.1-8B-Instruct"
+tp_size = 1
+workload = "chat"
+
+[model]
+architecture = "LlamaForCausalLM"
+attention_kind = "gqa"
+dtype = "bfloat16"
+hidden_size = 4096
+kind = "dense"
+max_position_embeddings = 131072
+model_type = "llama"
+num_attention_heads = 32
+num_hidden_layers = 32
+num_key_value_heads = 8
+
+[gpu]
+compute_cap = "8.0"
+count = 1
+family = "ampere"
+memory_mib = 81920
+name = "NVIDIA A100-SXM4-80GB"
+normalized_name = "NVIDIA_A100-SXM4-80GB"
+
+[moe]
+config_dir_env = "VLLM_TUNED_CONFIG_FOLDER"
+expected_files = []
+
+[[decision]]
+key = "--enable-chunked-prefill"
+kind = "flag"
+reason = "Enable prefix caching and chunked prefill to reuse shared chat prompts and reduce decode stalls (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+rule_id = "vllm-chat-prefix-and-chunked"
+value = true
+
+[[decision]]
+key = "--enable-prefix-caching"
+kind = "flag"
+reason = "Enable prefix caching and chunked prefill to reuse shared chat prompts and reduce decode stalls (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+rule_id = "vllm-chat-prefix-and-chunked"
+value = true
+
+[[decision]]
+key = "--gpu-memory-utilization"
+kind = "flag"
+reason = "Use conservative 0.90 GPU memory utilization on Ampere and Ada GPUs (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+rule_id = "vllm-ampere-ada-headroom"
+value = 0.9
+
+[[decision]]
+key = "--max-num-batched-tokens"
+kind = "flag"
+reason = "Set 8192 batched tokens and 256 concurrent sequences for chat workloads on GPUs with at least 70 GiB VRAM (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+rule_id = "vllm-chat-large-vram-budget"
+value = 8192
+
+[[decision]]
+key = "--max-num-seqs"
+kind = "flag"
+reason = "Set 8192 batched tokens and 256 concurrent sequences for chat workloads on GPUs with at least 70 GiB VRAM (https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/engine/arg_utils.py; UNMEASURED)."
+rule_id = "vllm-chat-large-vram-budget"
+value = 256

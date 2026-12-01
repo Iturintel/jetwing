@@ -1,0 +1,10 @@
+{
+  "engine": "vllm",
+  "expected_files": [
+    "E=128,N=768,device_name=NVIDIA_H100_80GB_HBM3.json"
+  ],
+  "model": "qwen3_30b_a3b",
+  "moe_config_dir_env": "VLLM_TUNED_CONFIG_FOLDER",
+  "schema_version": 1,
+  "tp_size": 1
+}
